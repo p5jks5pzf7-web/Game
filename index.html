@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Сайты и боты — Максим Ананич</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600&family=Onest:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font:16px/1.45 Onest,sans-serif;color:#fff;background:#0a1f3c;min-height:100vh;
+ padding:calc(20px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+.bg{position:fixed;inset:0;overflow:hidden;z-index:-1;background:linear-gradient(120deg,#0a1f3c,#2a1b5e,#064e5c,#0a1f3c);background-size:300% 300%;animation:sky 12s ease infinite}
+.bg i{position:absolute;width:65vmax;height:65vmax;max-width:340px;max-height:340px;border-radius:50%;filter:blur(30px);will-change:transform;animation:a 7s ease-in-out infinite alternate}
+.bg i:nth-child(1){background:#ff6b8a;top:-60px;left:-80px}
+.bg i:nth-child(2){background:#1fd1c1;top:35%;right:-120px;animation-name:b;animation-duration:9s}
+.bg i:nth-child(3){background:#6a5cff;bottom:-70px;left:-40px;animation-name:c;animation-duration:8s}
+@keyframes sky{50%{background-position:100% 100%}}
+@keyframes a{50%{transform:translate(55vw,20vh) scale(1.3)}100%{transform:translate(20vw,55vh)}}
+@keyframes b{50%{transform:translate(-60vw,-20vh) scale(.8)}100%{transform:translate(-30vw,30vh) scale(1.2)}}
+@keyframes c{50%{transform:translate(30vw,-50vh) scale(1.2)}100%{transform:translate(60vw,-15vh) scale(.9)}}
+main{max-width:480px;margin:auto;display:grid;gap:14px}
+.glass{background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,.06));
+ backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);
+ border:1px solid rgba(255,255,255,.28);border-radius:28px;padding:20px;
+ box-shadow:inset 0 1px 1px rgba(255,255,255,.6),inset 0 -8px 20px rgba(255,255,255,.07),0 14px 36px rgba(0,0,0,.25)}
+h1{font:600 24px/1.25 Unbounded,sans-serif}
+h2{font:600 17px/1.3 Unbounded,sans-serif}
+.muted{opacity:.78;font-size:14px}
+.tabs{display:flex;padding:6px;border-radius:99px;gap:6px}
+button{font:600 15px Onest,sans-serif;color:#fff;border:0;background:none;border-radius:99px;padding:12px;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.95)}
+button:focus-visible{outline:2px solid #fff}
+.tabs button{flex:1}
+.tabs .on,.buy{background:rgba(255,255,255,.92);color:#0a1f3c}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px}
+.price{font-weight:600}
+.buy{padding:10px 20px}
+.bar{height:8px;border-radius:9px;background:rgba(255,255,255,.2);margin-top:10px;overflow:hidden}
+.bar b{display:block;height:100%;background:#fff}
+header{padding:22px}
+.who{display:flex;align-items:center;gap:14px}
+.ava{width:56px;height:56px;flex:none;border-radius:50%;display:grid;place-items:center;font:600 17px Unbounded,sans-serif;color:#0a1f3c;background:linear-gradient(135deg,#fff,#a8f3ea 60%,#ffc2d0);box-shadow:0 0 0 5px rgba(255,255,255,.15)}
+h1{margin:22px 0 16px;font-size:clamp(24px,8vw,32px)}
+.stat{display:flex;align-items:center;gap:12px;font-size:14px;line-height:1.3}
+.stat b{font:600 40px Unbounded,sans-serif}
+.tabs{position:sticky;top:calc(8px + env(safe-area-inset-top));z-index:2;background:rgba(20,35,70,.45)}
+.tabs button{padding:12px 4px;transition:background .3s,color .3s,transform .15s}
+article{position:relative;overflow:hidden}
+article::after{content:"";position:absolute;inset:-50% auto -50% -60%;width:35%;transform:rotate(20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);pointer-events:none;transition:left .7s}
+article:active::after{left:130%}
+.price{font-size:17px}
+.buy{box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#list.in{animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+#sheet{position:fixed;inset:0;z-index:5;background:rgba(5,12,30,.55);display:flex;align-items:flex-end;justify-content:center;padding:12px}
+#sheet[hidden]{display:none}
+#sheet .glass{width:100%;max-width:480px;max-height:85vh;overflow:auto;background:rgba(35,50,95,.75);display:grid;gap:12px;animation:in .3s ease}
+#sheet ul{padding-left:20px}
+textarea{width:100%;font:15px Onest,sans-serif;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.3);border-radius:18px;padding:12px;resize:none}
+textarea::placeholder{color:rgba(255,255,255,.65)}
+.steps ol{padding-left:22px;margin-top:12px;display:grid;gap:10px}
+.steps li::marker{font-weight:600}
+</style>
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<main>
+ <header class="glass">
+  <div class="who"><div class="ava">МА</div>
+   <div><h2>Максим Ананич</h2><p class="muted">Программист, <span id="city"></span>, 18+</p></div></div>
+  <h1>Сайты и боты под ключ</h1>
+  <div class="stat"><b>32+</b><span>заказа взято<br>за месяц</span></div>
+ </header>
+ <nav class="glass tabs">
+  <button class="on" data-t="site">Сайты</button>
+  <button data-t="bot">Боты</button>
+  <button data-t="my">Кабинет</button>
+ </nav>
+ <div id="list" style="display:grid;gap:14px"></div>
+ <section class="glass steps">
+  <h2>Как проходит заказ</h2>
+  <ol>
+   <li>Выберите услугу и опишите задачу</li>
+   <li>Продавец напишет в Telegram, и вы договоритесь о цене и сроке</li>
+   <li>Следите за статусом в кабинете</li>
+   <li>Получите готовую работу</li>
+  </ol>
+ </section>
+ <button class="glass" id="partner">Предложить сотрудничество</button>
+ <button class="glass" id="ask">Написать продавцу</button>
+</main>
+<div id="sheet" hidden><div class="glass" role="dialog" aria-modal="true" aria-labelledby="sn">
+ <h2 id="sn"></h2><p id="sd"></p><ul id="sl"></ul><p class="price" id="sp"></p>
+ <textarea id="task" rows="3" maxlength="150" aria-label="Опишите задачу" placeholder="Опишите задачу в двух словах (необязательно)"></textarea>
+ <button class="buy" id="go">Заказать</button><button id="close">Закрыть</button>
+</div></div>
+<script>
+// НАСТРОЙКИ
+const CITY = 'Беларусь';          // впишите свой город
+const SELLER = 'ank_keat';       // юзернейм без @
+const API = 'https://ВАШ-WORKER.workers.dev'; // адрес Worker без / в конце
+const RATE = 3;                   // BYN за 1 $, проверьте курс
+const ITEMS = [
+ {t:'site', n:'Сайт-визитка', d:'Одна страница: о вас, услуги, контакты', p:30},
+ {t:'site', n:'Лендинг', d:'Продающая страница с формой заявки', p:50},
+ {t:'site', n:'Интернет-магазин', d:'Каталог товаров и заказ', p:75},
+ {t:'bot', n:'Бот-автоответчик', d:'Меню, ответы и приём заявок', p:30},
+ {t:'bot', n:'Mini app', d:'Приложение внутри Telegram', p:50},
+ {t:'bot', n:'Бот с mini app', d:'Магазин или сервис под ключ', p:75},
+ {t:'x', n:'Сотрудничество', p:0},
+];
+const INFO = {
+ 'Сотрудничество':['Расскажите, что хотите предложить. Продавец ответит в Telegram.',[]],
+ 'Сайт-визитка':['Небольшой сайт, который рассказывает о вас или вашем деле.',['Информация о вас и услугах','Контакты и ссылки на соцсети','Удобен на телефоне и компьютере']],
+ 'Лендинг':['Одна длинная страница, которая подводит посетителя к заявке.',['Блоки о товаре или услуге','Форма заявки','Оформление под ваш стиль']],
+ 'Интернет-магазин':['Сайт, где покупатель выбирает товары и оформляет заказ.',['Каталог с фото и ценами','Корзина','Оформление заказа']],
+ 'Бот-автоответчик':['Бот отвечает на частые вопросы и принимает заявки, пока вы заняты.',['Меню с кнопками','Готовые ответы','Заявки приходят вам в Telegram']],
+ 'Mini app':['Приложение, которое открывается прямо в Telegram.',['Свой дизайн','Экраны под вашу задачу','Не нужно скачивать']],
+ 'Бот с mini app':['Бот и приложение вместе: клиент выбирает и заказывает в Telegram.',['Каталог в mini app','Приём заявок ботом','Уведомления о заказах']],
+};
+const tg = window.Telegram?.WebApp;
+tg?.ready(); tg?.expand();
+document.getElementById('city').textContent = CITY;
+
+const say = t => tg?.showAlert ? tg.showAlert(t) : alert(t);
+const api = async body => {
+ const r = await fetch(API + '/api', {method:'POST', body:JSON.stringify({...body, initData:tg?.initData})});
+ if (!r.ok) throw new Error(await r.text());
+ return r.json();
+};
+let busy = false;
+async function order(name, text = ''){
+ if (!tg?.initData) return window.open(`https://t.me/${SELLER}?text=` + encodeURIComponent(name + '. ' + text));
+ if (busy) return; busy = true;
+ try { await api({item:name, note:text}); task.value = ''; say('Заявка отправлена. Статус виден в кабинете.'); openTab('my'); }
+ catch(e){ say(e.message || 'Не получилось. Проверьте интернет и повторите.'); }
+ busy = false;
+}
+const STATUS = {new:'Новая', work:'В работе', done:'Готово', cancel:'Отменена'};
+const note = t => `<div class="glass">${t}</div>`;
+async function cabinet(data){
+ const box = document.getElementById('list');
+ if (!tg?.initData) return box.innerHTML = note('Откройте приложение через бота, чтобы увидеть заказы.');
+ box.innerHTML = note('Загружаю…');
+ try {
+  const {orders} = data || await api({});
+  if (tab !== 'my') return;
+  const paid = orders.reduce((n,o)=>n+o.paid,0);
+  const debt = orders.filter(o=>o.status!=='cancel').reduce((n,o)=>n+Math.max(o.price-o.paid,0),0);
+  box.innerHTML = note(`<h2>Оплачено: ${paid} BYN</h2><p class="muted">Осталось: ${debt} BYN</p>`) +
+   (orders.map(o=>note(`<h2>${o.item}</h2><p class="muted">${STATUS[o.status]}</p>
+    ${o.price ? `<p>${o.paid} из ${o.price} BYN</p><div class="bar"><b style="width:${Math.min(100,o.paid/o.price*100)}%"></b></div>` : ''}${o.status==='new' && !o.paid ? `<button data-c="${o.id}">Отменить заявку</button>` : ''}`)).join('')
+    || note('Заказов пока нет. Выберите услугу во вкладке «Сайты» или «Боты».'));
+ } catch(e){ box.innerHTML = note('Не удалось загрузить. Откройте вкладку ещё раз.'); }
+}
+function cancel(id){
+ const run = async ok => {
+  if (!ok) return;
+  try { const data = await api({cancel:id}); if (tab === 'my') cabinet(data); }
+  catch(e){ say(e.message || 'Не получилось отменить. Повторите позже.'); }
+ };
+ tg?.showConfirm ? tg.showConfirm('Отменить заявку?', run) : run(confirm('Отменить заявку?'));
+}
+let tab = 'site';
+function openTab(t){
+ tab = t;
+ tg?.HapticFeedback?.selectionChanged();
+ const l = document.getElementById('list'); l.classList.remove('in'); void l.offsetWidth; l.classList.add('in');
+ document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on', x.dataset.t===t));
+ t === 'my' ? cabinet() : show(t);
+}
+let picked;
+const sheet = document.getElementById('sheet');
+function openSheet(i){
+ const x = picked = ITEMS[i], [d, list] = INFO[x.n];
+ sn.textContent = x.n; sd.textContent = d;
+ sl.innerHTML = list.map(t=>`<li>${t}</li>`).join('');
+ sp.textContent = !x.p ? '' : `от ${x.p} BYN (≈ ${Math.round(x.p/RATE)} $), цена договорная`;
+ go.textContent = x.p ? 'Заказать' : 'Отправить предложение';
+ task.placeholder = x.p ? 'Опишите задачу в двух словах (необязательно)' : 'Ваше предложение';
+ task.value = ''; sheet.hidden = false; tg?.BackButton?.show();
+}
+function closeSheet(){ sheet.hidden = true; tg?.BackButton?.hide(); }
+tg?.BackButton?.onClick(closeSheet);
+function show(type){
+ document.getElementById('list').innerHTML = ITEMS.map((x,i)=> x.t!==type ? '' :
+  `<article class="glass"><h2>${x.n}</h2><p class="muted">${x.d}</p>
+   <div class="row"><span class="price">от ${x.p} BYN (≈ ${Math.round(x.p/RATE)} $)</span>
+   <button class="buy" data-v="${i}">Посмотреть</button></div></article>`).join('');
+}
+document.addEventListener('click', e=>{
+ const b = e.target.closest('button'); if(!b) return;
+ if (b.dataset.t){
+  openTab(b.dataset.t);
+ } else if (b.dataset.c) cancel(b.dataset.c);
+ else if (b.dataset.v) openSheet(b.dataset.v);
+ else if (b.id==='partner') openSheet(ITEMS.findIndex(x=>x.n==='Сотрудничество'));
+ else if (b.id==='go') { closeSheet(); order(picked.n, task.value.trim()); }
+ else if (b.id==='close') closeSheet();
+ else if (b.id==='ask') order('Консультация');
+});
+show('site');
+</script>
+</body>
+</html>
